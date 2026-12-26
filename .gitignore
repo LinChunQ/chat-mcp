@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+.venv/
+venv/
+
+# 敏感数据（解密密钥、明文聊天记录、各平台导出结果——勿提交）
+wecom_key.txt
+Decrypted/
+wecom-export/
+data/
+exports/
+chat_*.html
+chat_*_media/
+
+# 打包构建产物
+build/
+dist/
+*.spec
+
+# 个人/邮件相关（含 token、密钥等）
+token.json
+my_inbox_sample.json
+email-test.py
+
+# 临时文件
+_urls.txt
+*.log
+
+# 系统
+Thumbs.db
+.DS_Store
