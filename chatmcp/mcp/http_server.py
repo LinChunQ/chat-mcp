@@ -21,16 +21,16 @@ SUPPORTED_PROTOCOL_VERSIONS = ("2025-06-18", "2025-03-26", "2024-11-05")
 DEFAULT_PROTOCOL_VERSION = "2025-03-26"
 
 SERVER_INFO = {
-    "name": "chatmcp",
+    "name": "chatspool",
     "version": "0.2.0",
 }
 
 SERVER_INSTRUCTIONS = (
-    "ChatMCP (语脉 MCP) — Local read-only MCP bridge to the user's multi-platform chats and emails "
-    "(currently WeCom / 企业微信, DingTalk / 钉钉, and QQ Mail / IMAP; extensible for Feishu, WeChat, and QQ) "
+    "ChatSpool — Local read-only MCP bridge to the user's multi-platform chats and emails "
+    "(WeCom / 企业微信, WeChat / 微信, QQ / NTQQ, DingTalk / 钉钉, QQ Mail / IMAP, and Gmail; extensible for Feishu) "
     "for AI summarization and cross-platform search. "
     "Call comm_status first to inspect connected platforms and accounts, use comm_search_all to search "
-    "across all platforms simultaneously, or call platform-specific wecom_* / dingtalk_* / mail_* tools directly."
+    "across all platforms simultaneously, or call platform-specific wecom_* / wechat_* / qq_* / dingtalk_* / mail_* / gmail_* tools directly."
 )
 
 

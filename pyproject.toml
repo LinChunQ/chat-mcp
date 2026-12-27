@@ -3,9 +3,9 @@ requires = ["setuptools>=68.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "chat-mcp"
+name = "chatspool"
 version = "0.2.0"
-description = "ChatMCP (语脉 MCP) — Multi-platform local chat & mail exporter and MCP bridge for AI summarization"
+description = "ChatSpool — Local-first multi-platform chat & mail exporter and MCP bridge for AI summarization"
 readme = "README.md"
 license = { file = "LICENSE" }
 requires-python = ">=3.10"
@@ -23,7 +23,12 @@ rich = ["rich>=13.0"]
 build = ["pyinstaller>=6.0"]
 all = ["mcp>=1.0", "rich>=13.0", "pyinstaller>=6.0"]
 
+[project.urls]
+Homepage = "https://github.com/LinChunQ/chatspool"
+Repository = "https://github.com/LinChunQ/chatspool"
+
 [project.scripts]
+chatspool = "chatmcp.__main__:main"
 chatmcp = "chatmcp.__main__:main"
 chatmcp-wecom = "chatmcp.platforms.wecom.cli:main"
 

@@ -1,4 +1,4 @@
-"""Native Windows desktop application entry point for ChatMCP (语脉 MCP).
+"""Native Windows desktop application entry point for ChatSpool.
 
 Launches a frameless-console desktop workbench and local MCP Streamable HTTP
 bridge for multi-platform chat & mail browsing, decryption, standardized
@@ -58,7 +58,7 @@ def _normalize_dialog_result(res) -> Optional[str]:
 
 
 def parse_args() -> argparse.Namespace:
-    p = argparse.ArgumentParser(description="ChatMCP（语脉 MCP）多平台聊天与邮件工作台")
+    p = argparse.ArgumentParser(description="ChatSpool（语脉）多平台聊天与邮件工作台")
     p.add_argument("--port", type=int, default=18765, help="本地服务起始端口（占用自动顺延）")
     p.add_argument("--browser", action="store_true", help="使用系统浏览器打开而不启动桌面窗口")
     p.add_argument("--serve-only", action="store_true", help="仅启动本地服务不弹窗口（用于测试）")
@@ -180,7 +180,7 @@ def main() -> int:
 
         window_holder["webview"] = webview
         win = webview.create_window(
-            title="ChatMCP · 语脉 MCP 工作台",
+            title="ChatSpool · 语脉工作台",
             url=url,
             width=1260,
             height=820,

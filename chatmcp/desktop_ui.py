@@ -1,11 +1,11 @@
-"""Self-contained HTML/CSS/JS frontend for the ChatMCP (语脉 MCP) Desktop Workbench."""
+"""Self-contained HTML/CSS/JS frontend for the ChatSpool Desktop Workbench."""
 
 DESKTOP_HTML = r"""<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ChatMCP · 语脉 MCP 工作台</title>
+<title>ChatSpool · 语脉工作台</title>
 <meta name="chatmcp-session-token" content="{{ desktop_session_token }}">
 <link rel="icon" href="/favicon.ico" type="image/x-icon">
 <style>
@@ -1574,7 +1574,7 @@ body.dark .src-tag.gmail { color: #f87171; }
           <circle cx="18.5" cy="11.8" r="1.2" fill="#67e8f9" stroke="none"/>
         </svg>
       </span>
-      <span id="brandName">语脉 ChatMCP</span>
+      <span id="brandName">语脉 ChatSpool</span>
       <span class="version-tag">v0.2</span>
     </div>
 
@@ -1779,7 +1779,7 @@ body.dark .src-tag.gmail { color: #f87171; }
                     <div class="card-title">AI 自动总结快捷指令</div>
                     <span class="pill blue">点击复制给 AI</span>
                   </div>
-                  <div style="font-size:11.5px;color:var(--muted);">粘贴到已接入 ChatMCP 的 WorkBuddy / Orca / Codex / 标准 MCP 客户端即可执行：</div>
+                  <div style="font-size:11.5px;color:var(--muted);">粘贴到已接入 ChatSpool 的 WorkBuddy / Orca / Codex / 标准 MCP 客户端即可执行：</div>
                   <div class="prompt-list">
                     <div class="prompt-item" onclick="copyText('请先调用 comm_status 查看可用账号，然后读取今天在企业微信、微信、QQ、钉钉和邮箱中的工作沟通记录，帮我总结关键结论、风险项与待办事项，按优先级输出。')">
                       <span>📋 总结今日全平台沟通的关键待办与结论</span>
@@ -2288,7 +2288,7 @@ body.dark .src-tag.gmail { color: #f87171; }
               <div style="margin-top:8px; font-size:12.5px; color:var(--muted); line-height:1.75;">
                 <strong>方式一（推荐 · 应用专用密码 IMAP）：</strong><br>
                 1. 登录 Google 账号并开启「两步验证」（2-Step Verification）；<br>
-                2. 访问 <a href="javascript:void(0)" onclick="openExternalUrl('https://myaccount.google.com/apppasswords')" class="file-link">myaccount.google.com/apppasswords</a>，输入应用名称（如 <code>ChatMCP</code>）生成 16 位应用专用密码；<br>
+                2. 访问 <a href="javascript:void(0)" onclick="openExternalUrl('https://myaccount.google.com/apppasswords')" class="file-link">myaccount.google.com/apppasswords</a>，输入应用名称（如 <code>ChatSpool</code>）生成 16 位应用专用密码；<br>
                 3. 在上方填写 Gmail 地址与 16 位密码；如处于国内网络环境，填入本地代理地址（如 <code>http://127.0.0.1:7890</code>）即可连接。<br><br>
                 <strong>方式二（Google OAuth 2.0 · Gmail 官方 API）：</strong><br>
                 1. 在 Google Cloud Console 启用 <strong>Gmail API</strong>，在「凭据」中创建 <strong>桌面应用（Desktop app）</strong> OAuth 客户端并下载 JSON；<br>
@@ -2462,7 +2462,7 @@ body.dark .src-tag.gmail { color: #f87171; }
                   <input type="checkbox" id="appAutostartEnabled">
                   <div>
                     <div class="desktop-opt-title">Windows 开机自动启动</div>
-                    <div class="desktop-opt-desc">登录系统时自动启动 ChatMCP（写入当前用户启动项 HKCU\...\Run，无需管理员权限）</div>
+                    <div class="desktop-opt-desc">登录系统时自动启动 ChatSpool（写入当前用户启动项 HKCU\...\Run，无需管理员权限）</div>
                   </div>
                 </label>
                 <label class="desktop-opt-item">
@@ -2483,7 +2483,7 @@ body.dark .src-tag.gmail { color: #f87171; }
                   <input type="checkbox" id="appCloseToTray" checked>
                   <div>
                     <div class="desktop-opt-title">点击关闭按钮（×）时最小化到托盘</div>
-                    <div class="desktop-opt-desc">关闭窗口时不中止本地 MCP AI 桥接服务，需完全退出请右键托盘图标选择「退出 ChatMCP」</div>
+                    <div class="desktop-opt-desc">关闭窗口时不中止本地 MCP AI 桥接服务，需完全退出请右键托盘图标选择「退出 ChatSpool」</div>
                   </div>
                 </label>
               </div>
@@ -2996,7 +2996,7 @@ function t(zh, en) {
 
 const I18N_ZH_TO_EN = {
   // Brand & Topbar
-  '语脉 ChatMCP': 'ChatMCP',
+  '语脉 ChatSpool': 'ChatSpool',
   '本地只读 · 零上传': 'Local Read-Only · Zero Upload',
   // Sidebar
   '中枢工作台': 'WORKSPACE',
@@ -3016,7 +3016,7 @@ const I18N_ZH_TO_EN = {
   'MCP 已停用': 'MCP Paused',
   '配置 →': 'Setup →',
   // Overview
-  '语脉数据中枢 · 全平台工作台': 'ChatMCP Hub · Multi-Platform Workbench',
+  '语脉数据中枢 · 全平台工作台': 'ChatSpool Hub · Multi-Platform Workbench',
   '本地只读汇聚企业微信、微信、QQ、钉钉与邮箱沟通脉络，通过标准 MCP / REST API 赋能个人 AI 自动总结与检索': 'Read-only local workbench unifying WeCom, WeChat, QQ, DingTalk, and Email with standard MCP / REST APIs for personal AI search & summarization.',
   '检测全部变更': 'Check Changes',
   '接入 AI 客户端': 'Connect AI Client',
@@ -3038,7 +3038,7 @@ const I18N_ZH_TO_EN = {
   '管理目录': 'Manage',
   'AI 自动总结快捷指令': 'AI Quick Prompts',
   '点击复制给 AI': 'Click to Copy',
-  '粘贴到已接入 ChatMCP 的 WorkBuddy / Orca / Codex / 标准 MCP 客户端即可执行：': 'Paste into WorkBuddy / Orca / Codex / Standard MCP client connected to ChatMCP:',
+  '粘贴到已接入 ChatSpool 的 WorkBuddy / Orca / Codex / 标准 MCP 客户端即可执行：': 'Paste into WorkBuddy / Orca / Codex / Standard MCP client connected to ChatSpool:',
   '📋 总结今日全平台沟通的关键待办与结论': '📋 Summarize today’s key takeaways & action items across all platforms',
   '🔍 跨平台按议题追踪时间线、负责人与风险点': '🔍 Track topic timeline, owners, and risks across all chats & emails',
   '📝 自动汇总本周跨平台工作沟通，生成周报草稿': '📝 Compile this week’s cross-platform discussions into a Markdown report',
@@ -3072,16 +3072,16 @@ const I18N_ZH_TO_EN = {
   '打开本地数据目录': 'Open Data Folder',
   '系统托盘与开机自启': 'System Tray & Auto-Start',
   'Windows 开机自动启动': 'Start Automatically with Windows',
-  '登录系统时自动启动 ChatMCP（写入当前用户启动项 HKCU\\...\\Run，无需管理员权限）': 'Launch ChatMCP on Windows sign-in (writes HKCU\\...\\Run, no admin privileges required).',
+  '登录系统时自动启动 ChatSpool（写入当前用户启动项 HKCU\\...\\Run，无需管理员权限）': 'Launch ChatSpool on Windows sign-in (writes HKCU\\...\\Run, no admin privileges required).',
   '开机自启时静默最小化到托盘': 'Start Minimized to Tray on Auto-Start',
   '开机后在后台静默运行本地 MCP 与定时同步服务，不主动弹出主窗口': 'Run local MCP bridge and scheduled sync silently in the background without popping up the window.',
   '启用系统托盘图标': 'Enable System Tray Icon',
   '在任务栏右下角托盘区常驻图标，单击恢复主窗口、右键快捷切换自启或退出': 'Keep an icon in the Windows notification area to restore the window or toggle settings quickly.',
   '点击关闭按钮（×）时最小化到托盘': 'Minimize to Tray on Close (×)',
-  '关闭窗口时不中止本地 MCP AI 桥接服务，需完全退出请右键托盘图标选择「退出 ChatMCP」': 'Keep the local MCP server alive when closing the window; right-click the tray icon to quit completely.',
+  '关闭窗口时不中止本地 MCP AI 桥接服务，需完全退出请右键托盘图标选择「退出 ChatSpool」': 'Keep the local MCP server alive when closing the window; right-click the tray icon to quit completely.',
   '保存桌面设置': 'Save Desktop Settings',
   '立即最小化到托盘': 'Minimize to Tray Now',
-  '完全退出程序': 'Quit ChatMCP',
+  '完全退出程序': 'Quit ChatSpool',
   '开启后会自动检查所有已解密平台（企微、微信、QQ、钉钉）有没有新聊天记录；没有新消息会自动跳过，全程只在本地静默更新，不影响聊天软件正常使用。': 'Automatically checks all decrypted platforms (WeCom, WeChat, QQ, DingTalk) for new messages. Skips unchanged apps and updates quietly on your computer without disturbing your chat clients.',
   '启用定时同步': 'Enable Auto-Sync',
   '检测频率': 'Interval',
@@ -3098,7 +3098,7 @@ const I18N_ZH_TO_EN = {
   '聊天记录只留在你自己的电脑里': 'Your chats stay strictly on your PC',
   '所有消息和邮件都在本机整理，绝不上传到任何云端或第三方服务器，断网也能正常查看。': 'Everything is processed locally on your machine—never uploaded to any cloud or third-party server, and works offline.',
   '只读取、不修改，不影响聊天软件': 'Read-only—never touches your chat apps',
-  '软件只会安全读取聊天记录的副本，不会改动企微、微信、QQ、钉钉或邮箱里的原始文件。': 'ChatMCP only reads a safe copy and never modifies original files in WeCom, WeChat, QQ, DingTalk, or your email.',
+  '软件只会安全读取聊天记录的副本，不会改动企微、微信、QQ、钉钉或邮箱里的原始文件。': 'ChatSpool only reads a safe copy and never modifies original files in WeCom, WeChat, QQ, DingTalk, or your email.',
   '软件和个人数据分开存放': 'App files and personal data stay separate',
   '聊天缓存、账号配置和导出文件都单独保存在个人目录；直接分享软件给别人不会泄露任何隐私，升级也不丢数据。': 'Caches, settings, and exports live in your personal folder, so sharing the app never leaks data and upgrades keep everything safe.',
   'AI 助手仅在本机授权后可用': 'AI access only with your local permission',
@@ -3213,10 +3213,10 @@ function applyLang(lang, silent) {
   currentLang = lang === 'en' ? 'en' : 'zh';
   const en = currentLang === 'en';
   document.documentElement.lang = en ? 'en' : 'zh-CN';
-  document.title = en ? 'ChatMCP · Multi-Platform Local Workbench' : 'ChatMCP · 语脉 MCP 工作台';
+  document.title = en ? 'ChatSpool · Multi-Platform Local Workbench' : 'ChatSpool · 语脉工作台';
 
   const brand = document.getElementById('brandName');
-  if (brand) brand.textContent = en ? 'ChatMCP' : '语脉 ChatMCP';
+  if (brand) brand.textContent = en ? 'ChatSpool' : '语脉 ChatSpool';
 
   const langBtn = document.getElementById('langToggleBtn');
   if (langBtn) {
@@ -3361,7 +3361,7 @@ function renderAppSettings(data) {
   const closeBtn = document.getElementById('winBtnClose');
   if (closeBtn) {
     const toTray = !!(state.desktopShell.close_to_tray && state.desktopShell.tray_enabled);
-    closeBtn.title = toTray ? t('最小化到系统托盘', 'Minimize to System Tray') : t('退出 ChatMCP', 'Quit ChatMCP');
+    closeBtn.title = toTray ? t('最小化到系统托盘', 'Minimize to System Tray') : t('退出 ChatSpool', 'Quit ChatSpool');
   }
 
   const autoEl = document.getElementById('appAutostartEnabled');
@@ -7976,7 +7976,7 @@ function buildAiSnippet(tab) {
       ),
       code: JSON.stringify({
         mcpServers: {
-          chatmcp: {
+          chatspool: {
             type: 'streamableHttp',
             url: url,
             headers: {
@@ -7997,7 +7997,7 @@ function buildAiSnippet(tab) {
       ),
       code: JSON.stringify({
         mcpServers: {
-          chatmcp: {
+          chatspool: {
             type: 'streamableHttp',
             url: url,
             headers: {
@@ -8016,7 +8016,7 @@ function buildAiSnippet(tab) {
         '追加到 Codex 配置文件 ~/.codex/config.toml 中（Windows 路径：C:\\Users\\<用户名>\\.codex\\config.toml）：',
         'Append to Codex config ~/.codex/config.toml (Windows: C:\\Users\\<user>\\.codex\\config.toml):'
       ),
-      code: `[mcp_servers.chatmcp]\nurl = "${url}"\nhttp_headers = { "Authorization" = "Bearer ${tok}" }`,
+      code: `[mcp_servers.chatspool]\nurl = "${url}"\nhttp_headers = { "Authorization" = "Bearer ${tok}" }`,
       extraHint: '',
       extraCode: '',
     };
@@ -8028,7 +8028,7 @@ function buildAiSnippet(tab) {
     ),
     code: JSON.stringify({
       mcpServers: {
-        chatmcp: {
+        chatspool: {
           type: 'streamableHttp',
           url: url,
           headers: {

@@ -1,4 +1,4 @@
-"""ChatMCP (语脉 MCP) — Multi-platform local chat & mail exporter and MCP bridge for AI."""
+"""ChatSpool — Multi-platform local chat & mail exporter and MCP bridge for AI."""
 
 from .paths import StorageLayout, resolve_default_data_root
 from .platforms import PLATFORM_REGISTRY, get_platform_spec, list_platforms
@@ -14,6 +14,6 @@ __all__ = [
     "__version__",
 ]
 
-APP_NAME = "ChatMCP"
-APP_DISPLAY_NAME = "ChatMCP · 语脉 MCP"
+APP_NAME = "ChatSpool"
+APP_DISPLAY_NAME = "ChatSpool · 语脉"
 __version__ = "0.2.0"

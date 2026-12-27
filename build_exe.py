@@ -1,4 +1,4 @@
-"""Build script to package ChatMCP (语脉 MCP) into a standalone Windows .exe.
+"""Build script to package ChatSpool into a standalone Windows .exe.
 
 Usage:
     python build_exe.py                  # Recommended: windowed desktop app + ready-to-share .zip
@@ -16,12 +16,12 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-APP_NAME = "ChatMCP"
-README_FOR_USERS = r"""ChatMCP · 语脉 MCP 工作台（Windows 绿色免安装桌面版）
+APP_NAME = "ChatSpool"
+README_FOR_USERS = r"""ChatSpool · 语脉工作台（Windows 绿色免安装桌面版）
 ================================================================
 
 使用步骤：
-1. 双击运行 ChatMCP.exe，直接弹出图形桌面窗口（无命令行黑框）。
+1. 双击运行 ChatSpool.exe，直接弹出图形桌面窗口（无命令行黑框）。
 2. 【企微】页：确保本机已打开并登录企业微信，顶部下拉框自动识别本机所有企业微信账号
    （如更改过存储位置，点击【+ 目录】选择文件夹）；点击【一键提取并解密】自动提取密钥
    并按 SQLite WAL 协议合并实时消息，支持浏览文字、图片（点击放大）、附件与导出 CSV/ZIP。
@@ -55,7 +55,7 @@ README_FOR_USERS = r"""ChatMCP · 语脉 MCP 工作台（Windows 绿色免安装
 - 首次启动会自动无损兼容迁移旧版 %LOCALAPPDATA%\WeComChatViewer\data 下的已有数据。
 
 常见问题：
-- 提示“权限不足”：请右键 ChatMCP.exe -> 选择【以管理员身份运行】。
+- 提示“权限不足”：请右键 ChatSpool.exe -> 选择【以管理员身份运行】。
 - 杀毒软件拦截：因需读取本地 WXWork.exe 进程内存提取密钥，部分杀软可能误报；确认来源可信后放行即可。
 - 隐私与安全：程序纯本地运行、只读源库、不联网上传任何数据；分享程序目录不会泄露任何个人数据。
 """
@@ -72,7 +72,7 @@ def _zip_dir(src_dir: Path, zip_path: Path) -> None:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Build ChatMCP executable with PyInstaller")
+    parser = argparse.ArgumentParser(description="Build ChatSpool executable with PyInstaller")
     parser.add_argument("--onefile", action="store_true", help="Build a single-file .exe instead of portable folder")
     parser.add_argument("--console-mode", action="store_true", help="Package legacy WeCom console launcher instead of desktop GUI")
     parser.add_argument("--clean", action="store_true", help="Clean build/ and dist/ before building")

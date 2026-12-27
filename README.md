@@ -1,16 +1,16 @@
-# ChatMCP（语脉 MCP）
+# ChatSpool（语脉）
 
-[![GitHub Stars](https://img.shields.io/github/stars/LinChunQ/chat-mcp?style=flat-square&logo=github&label=Stars)](https://github.com/LinChunQ/chat-mcp/stargazers)
-[![GitHub Downloads](https://img.shields.io/github/downloads/LinChunQ/chat-mcp/total?style=flat-square&logo=github&label=Downloads)](https://github.com/LinChunQ/chat-mcp/releases)
-[![GitHub Release](https://img.shields.io/github/v/release/LinChunQ/chat-mcp?style=flat-square&logo=github&label=Release)](https://github.com/LinChunQ/chat-mcp/releases/latest)
-[![License: MIT](https://img.shields.io/github/license/LinChunQ/chat-mcp?style=flat-square&label=License)](./LICENSE)
+[![GitHub Stars](https://img.shields.io/github/stars/LinChunQ/chatspool?style=flat-square&logo=github&label=Stars)](https://github.com/LinChunQ/chatspool/stargazers)
+[![GitHub Downloads](https://img.shields.io/github/downloads/LinChunQ/chatspool/total?style=flat-square&logo=github&label=Downloads)](https://github.com/LinChunQ/chatspool/releases)
+[![GitHub Release](https://img.shields.io/github/v/release/LinChunQ/chatspool?style=flat-square&logo=github&label=Release)](https://github.com/LinChunQ/chatspool/releases/latest)
+[![License: MIT](https://img.shields.io/github/license/LinChunQ/chatspool?style=flat-square&label=License)](./LICENSE)
 
 > **AI 时代，打通你本地聊天与邮件工具的最后一步。**
 > *The last mile connecting your local chat and email tools to AI — 100% local, read-only, and privacy-first.*
 
 在 AI 时代，你的代码、文档与笔记早已接入 Agent，唯独每天承载最多上下文与决策的聊天记录和邮件，仍被锁在各自封闭的本地客户端里。
 
-**ChatMCP（语脉 MCP）** 致力于补齐个人 AI 工作流的**最后一公里**：纯本地、只读解析你本人有权访问的 **微信、企业微信、QQ、钉钉、QQ 邮箱、Gmail** 数据，支持多格式规范导出，并通过标准 **MCP Streamable HTTP**（`/mcp`）与 **HTTP REST API**（`/api/v1/*`）安全接入 WorkBuddy、Orca、Codex 及任意 MCP 客户端——让 AI 真正读懂你的日常沟通，自动完成跨平台检索、每日/每周工作总结与事项梳理，且**数据全程不出本机**。
+**ChatSpool（语脉）** 致力于补齐个人 AI 工作流的**最后一公里**：纯本地、只读解析你本人有权访问的 **微信、企业微信、QQ、钉钉、QQ 邮箱、Gmail** 数据，支持多格式规范导出，并通过标准 **MCP Streamable HTTP**（`/mcp`）与 **HTTP REST API**（`/api/v1/*`）安全接入 WorkBuddy、Orca、Codex 及任意 MCP 客户端——让 AI 真正读懂你的日常沟通，自动完成跨平台检索、每日/每周工作总结与事项梳理，且**数据全程不出本机**。
 
 ## 界面预览
 
@@ -38,9 +38,9 @@
 
 ```text
 .
-├── pyproject.toml                   # Python 包元数据（包名 chatmcp）
+├── pyproject.toml                   # Python 包元数据（包名 chatspool，内部模块保持 chatmcp）
 ├── chatmcp_desktop.py               # 桌面工作台 + 本地 MCP 服务主入口（pywebview + Flask）
-├── build_exe.py                     # PyInstaller 打包脚本 -> dist/ChatMCP/ChatMCP.exe
+├── build_exe.py                     # PyInstaller 打包脚本 -> dist/ChatSpool/ChatSpool.exe
 └── chatmcp/
     ├── __init__.py
     ├── __main__.py                  # 支持 python -m chatmcp
@@ -100,10 +100,14 @@
 
 ## 快速开始
 
-### 1. 安装依赖
+### 1. 克隆仓库并安装依赖
 
 ```powershell
+git clone https://github.com/LinChunQ/chatspool.git
+cd chatspool
 pip install pycryptodomex flask requests click pywebview
+# 或以可编辑模式安装（提供 chatspool 命令行入口）：
+pip install -e .
 # 如需打包为 Windows 独立 .exe：
 pip install pyinstaller
 ```
@@ -112,18 +116,36 @@ pip install pyinstaller
 
 ```powershell
 python .\chatmcp_desktop.py
-# 或以模块方式启动：
+# 或以模块 / 命令行方式启动：
 python -m chatmcp
+chatspool
 # 仅启动后台服务（无桌面窗口，适合纯 MCP/测试）：
 python .\chatmcp_desktop.py --serve-only
 ```
 
 启动后默认在 `http://127.0.0.1:18765` 暴露：
-- **MCP Streamable HTTP**：`http://127.0.0.1:18765/mcp`（可在桌面端【AI 接入】页一键复制以下 4 类接入配置）
-  1. **WorkBuddy**：Streamable HTTP MCP JSON 配置
-  2. **Orca**：Streamable HTTP MCP JSON 配置
-  3. **Codex**：`~/.codex/config.toml` 配置
-  4. **标准 MCP / Standard MCP**：通用 Streamable HTTP MCP JSON + HTTP / PowerShell 调用示例
+- **MCP Streamable HTTP**：`http://127.0.0.1:18765/mcp`（可在桌面端【AI 接入】页一键复制以下 4 类接入配置，Server Key 统一为 `chatspool`）
+  1. **WorkBuddy** / **Orca** / **标准 MCP（Standard MCP）**：Streamable HTTP MCP JSON 配置：
+     ```json
+     {
+       "mcpServers": {
+         "chatspool": {
+           "type": "streamableHttp",
+           "url": "http://127.0.0.1:18765/mcp",
+           "headers": {
+             "Authorization": "Bearer YOUR_TOKEN"
+           }
+         }
+       }
+     }
+     ```
+  2. **Codex**：追加至 `~/.codex/config.toml`：
+     ```toml
+     [mcp_servers.chatspool]
+     url = "http://127.0.0.1:18765/mcp"
+     http_headers = { "Authorization" = "Bearer YOUR_TOKEN" }
+     ```
+  3. **标准 MCP / HTTP REST**：同时附带 `curl` / PowerShell 调用示例，可直接调用 `/api/v1/*` 与 OpenAPI Schema。
 - **HTTP REST API**：`http://127.0.0.1:18765/api/v1/*` 与 OpenAPI Schema `/api/v1/openapi.json`
 
 ### 3. 一键打包为 `.exe`
@@ -131,7 +153,7 @@ python .\chatmcp_desktop.py --serve-only
 ```powershell
 # 生成绿色免安装桌面版（推荐）
 python .\build_exe.py --clean
-# 产物：dist\ChatMCP\ChatMCP.exe 与 dist\ChatMCP-win64.zip
+# 产物：dist\ChatSpool\ChatSpool.exe 与 dist\ChatSpool-win64.zip
 
 # 单文件桌面版 .exe
 python .\build_exe.py --onefile --clean
@@ -172,6 +194,6 @@ python -m chatmcp.platforms.wecom.cli --help
 
 ## 免责声明 / Disclaimer
 
-本项目基于 MIT 协议“按现状（AS IS）”免费开源，仅供个人学习与本地研究参考，作者不提供任何担保，亦不对使用行为及结果承担责任，请自行遵守适用法律法规与相关平台协议。提及的第三方产品名称与商标均归各自权利人所有，本项目为独立个人开源工具，与相关方无任何官方隶属、授权或背书关系。
+本项目唯一官方仓库为 [`https://github.com/LinChunQ/chatspool`](https://github.com/LinChunQ/chatspool)。本项目基于 MIT 协议“按现状（AS IS）”免费开源，仅供个人学习与本地研究参考，作者不提供任何担保，亦不对使用行为及结果承担责任，请自行遵守适用法律法规与相关平台协议。提及的第三方产品名称与商标均归各自权利人所有，本项目为独立个人开源工具，与相关方及任何同名域名、同名站点或第三方软件均无任何官方隶属、授权、赞助或背书关系。
 
-Provided "AS IS" under the MIT License for personal and research use only, without warranty or liability of any kind; users are solely responsible for complying with applicable laws and third-party terms. All third-party product names and trademarks belong to their respective owners; this independent open-source project is not affiliated with, endorsed by, or sponsored by any of them.
+The sole official repository of this project is [`https://github.com/LinChunQ/chatspool`](https://github.com/LinChunQ/chatspool). Provided "AS IS" under the MIT License for personal and research use only, without warranty or liability of any kind; users are solely responsible for complying with applicable laws and third-party terms. All third-party product names and trademarks belong to their respective owners; this independent open-source project is not affiliated with, authorized by, endorsed by, or sponsored by any of them, nor with any same-name domain, website, or third-party software.

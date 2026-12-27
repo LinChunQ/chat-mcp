@@ -1,4 +1,4 @@
-"""Flask backend and state manager for the ChatMCP (语脉 MCP) Desktop Workbench."""
+"""Flask backend and state manager for the ChatSpool Desktop Workbench."""
 
 from __future__ import annotations
 
@@ -1606,7 +1606,7 @@ def create_desktop_app(state: DesktopState) -> Flask:
     def api_bootstrap():
         return safe_jsonify(
             {
-                "app_name": "ChatMCP",
+                "app_name": "ChatSpool",
                 "accounts": state.get_accounts_snapshot(),
                 "active_uid": state.active_uid,
                 "wxwork_running": is_wxwork_running(),
@@ -2411,7 +2411,7 @@ def create_desktop_app(state: DesktopState) -> Flask:
         color = "#10b981" if ok else "#ef4444"
         badge = "✓" if ok else "✕"
         tpl = """<!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><title>{{ title }} · ChatMCP</title>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>{{ title }} · ChatSpool</title>
 <style>
 body{font-family:-apple-system,"Microsoft YaHei UI",sans-serif;background:#0f172a;color:#e2e8f0;display:flex;align-items:center;justify-content:center;min-height:100vh;margin:0;}
 .card{background:#1e293b;border:1px solid #334155;border-radius:16px;padding:32px 36px;max-width:480px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.35);}
@@ -2424,7 +2424,7 @@ p{margin:0 0 16px;color:#cbd5e1;font-size:14px;line-height:1.6;word-break:break-
   <div class="ico">{{ badge }}</div>
   <h2>{{ title }}</h2>
   <p>{{ msg }}</p>
-  <div class="hint">现在可以关闭此浏览器标签页并返回 ChatMCP 桌面工作台。</div>
+  <div class="hint">现在可以关闭此浏览器标签页并返回 ChatSpool 桌面工作台。</div>
 </div></body></html>"""
         return render_template_string(tpl, title=title, color=color, badge=badge, msg=msg), (200 if ok else 400)
 

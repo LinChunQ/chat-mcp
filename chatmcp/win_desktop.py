@@ -1,4 +1,4 @@
-"""Windows native desktop shell integration for ChatMCP (语脉 MCP).
+"""Windows native desktop shell integration for ChatSpool.
 
 Provides:
 - Application icon resolution & Windows AppUserModelID registration
@@ -402,7 +402,7 @@ class DesktopShellController:
         item_close_tray.Checked = bool(cfg.get("close_to_tray", True))
         item_close_tray.Click += self._on_tray_toggle_close_to_tray
 
-        item_quit = WinForms.ToolStripMenuItem("退出 ChatMCP")
+        item_quit = WinForms.ToolStripMenuItem("退出 ChatSpool")
         item_quit.Click += lambda _s, _e: self.quit_app()
 
         menu.Items.Add(item_show)
@@ -414,7 +414,7 @@ class DesktopShellController:
         menu.Items.Add(item_quit)
 
         tray = WinForms.NotifyIcon()
-        tray.Text = "ChatMCP · 语脉 MCP 工作台"
+        tray.Text = "ChatSpool · 语脉工作台"
         tray.ContextMenuStrip = menu
         if self.icon_path and self.icon_path.is_file():
             try:
@@ -714,7 +714,7 @@ class DesktopShellController:
                     try:
                         self._tray_icon.ShowBalloonTip(
                             2600,
-                            "ChatMCP · 语脉 MCP",
+                            "ChatSpool · 语脉",
                             "已最小化到系统托盘，本地 MCP 服务仍在后台运行。点击托盘图标可随时恢复窗口。",
                             WinForms.ToolTipIcon.Info,
                         )

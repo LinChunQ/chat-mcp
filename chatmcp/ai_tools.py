@@ -1,4 +1,4 @@
-"""Unified AI-ready tool registry for ChatMCP (WeCom, DingTalk, Mail, and future platforms).
+"""Unified AI-ready tool registry for ChatSpool (WeCom, WeChat, QQ, DingTalk, Mail, Gmail, and future platforms).
 
 Provides clean, token-efficient JSON outputs shared by both:
   - MCP Streamable HTTP (`POST /mcp`)
@@ -1348,9 +1348,9 @@ def build_openapi_spec(base_url: str) -> dict[str, Any]:
     return {
         "openapi": "3.0.3",
         "info": {
-            "title": "ChatMCP（语脉 MCP）本地通信数据 API",
+            "title": "ChatSpool Local Communication Data API",
             "version": "0.2.0",
-            "description": "面向个人 AI 自动总结的本地多平台聊天与邮件只读接口（已支持企微、钉钉、QQ 邮箱，预留飞书/微信/QQ 扩展）。",
+            "description": "ChatSpool（语脉）本地多平台聊天与邮件只读接口（支持企业微信、微信、QQ、钉钉、QQ 邮箱、Gmail，预留飞书扩展）。",
         },
         "servers": [{"url": base_url.rstrip("/")}],
         "security": [{"bearerAuth": []}],

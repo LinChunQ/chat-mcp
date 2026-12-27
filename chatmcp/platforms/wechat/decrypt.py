@@ -748,7 +748,7 @@ def extract_wechat3_key(
             kernel32.CloseHandle(h)
 
     raise RuntimeError(
-        "未能从当前运行的 WeChat.exe 中匹配到该账号的数据库密钥（请确认微信已登录该账号，或右键以管理员身份运行 ChatMCP，也可手动输入 64 位 hex 密钥）。"
+        "未能从当前运行的 WeChat.exe 中匹配到该账号的数据库密钥（请确认微信已登录该账号，或右键以管理员身份运行 ChatSpool，也可手动输入 64 位 hex 密钥）。"
     )
 
 

@@ -59,7 +59,7 @@ def _safe_console_init() -> None:
 
 def _print_banner() -> None:
     print("=" * 64)
-    print("  ChatMCP · 企业微信命令行查看与导出工具 (WeCom CLI Launcher)")
+    print("  ChatSpool · 企业微信命令行查看与导出工具 (WeCom CLI Launcher)")
     print("=" * 64)
     print("  [说明] 本工具纯本地运行、只读源数据、不上传任何内容。")
     print("  [合规] 请仅用于访问本人或经合法授权的本机企业微信数据。")
